@@ -19,9 +19,8 @@ public class Main {
         m = Integer.parseInt(st.nextToken());
 
         ary = new int[n][n];
-        for(int i = 0; i < n; i++) {
+        for(int i = 0; i < n; i++)
             Arrays.fill(ary[i], INF);
-        }
 
         for(int i = 0; i < n - 1; i++) {
             st = new StringTokenizer(br.readLine());
@@ -32,10 +31,6 @@ public class Main {
         int res = 1;
         while(!pq.isEmpty()) {
             Node top = pq.poll();
-            // 뽑은 node가 직접 연결인지, 간접 연결인지 판별
-            // 간접 연결이라면, 정합성이 옳은지 검사 필요
-
-//            System.out.println(top.u + " " + top.v + " " + top.w);
             if(ary[top.u][top.v] != INF) {
                 if(ary[top.u][top.v] < top.w) {
                     // 연결 불가
@@ -55,7 +50,6 @@ public class Main {
                 // 간접 연결이 없으므로, 직접 연결
                 list.add(new Node(top.u, top.v ,top.w));
             }
-            
             ary[top.u][top.v] = top.w;
             ary[top.v][top.u] = top.w;
 
@@ -65,22 +59,19 @@ public class Main {
                     if(i == k) continue;
                     for(int j = 0; j < n; j++) {
                         if(j == i || j == k) continue;
-
                         ary[i][j] = Math.min(ary[i][j], ary[i][k] + ary[k][j]);
                     }
                 }
             }
         }
-
         if(list.size() + extra.size() < m || list.size() > m) res = 0;
-
+        
         if(res == 0)
             sb.append(0);
         else {
             sb.append("1\n");
-            for(Node node : list) {
+            for(Node node : list)
                 sb.append(node.u + 1).append(" ").append(node.v + 1).append(" ").append(node.w).append("\n");
-            }
             for(int i = 0; i < extra.size(); i++) {
                 if(list.size() + i == m) break;
                 sb.append(extra.get(i).u + 1).append(" ").append(extra.get(i).v + 1).append(" ").append(extra.get(i).w).append("\n");
